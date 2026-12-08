@@ -18,11 +18,16 @@ npm run preview
 
 ## Deployment
 
-Push to `main` to build the site with GitHub Actions and deploy it to GitHub
-Pages. The workflow is in `.github/workflows/deploy.yml`.
+The site is served by nginx on an Alibaba Cloud ECS instance at
+<https://siliconnomad.cn>. Pushing to `main` builds the site with GitHub
+Actions (`.github/workflows/deploy-ecs.yml`), force-pushes the built `dist/` to
+the `ecs-dist` branch, and the server picks it up within 15 minutes.
 
-GitHub Pages must be enabled with **GitHub Actions** as the publishing source.
-The custom domain is configured in the repository's **Settings > Pages**.
+See [`docs/DEPLOY_ECS.md`](docs/DEPLOY_ECS.md) for the server layout, the
+publish script, rollback, certificate renewal, and troubleshooting.
+
+The GitHub Pages workflow (`.github/workflows/deploy.yml`) is still present but
+is no longer the production target.
 
 ## Articles
 
