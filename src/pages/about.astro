@@ -22,7 +22,7 @@ const platforms: Platform[] = [
 		badges: [
 			{
 				alt: 'Bilibili 粉丝数',
-				src: 'https://img.shields.io/badge/dynamic/json?style=flat-square&label=fans&labelColor=1d1d1f&color=f5f5f7&logo=bilibili&logoColor=1d1d1f&query=%24.data.follower&url=https%3A%2F%2Fapi.bilibili.com%2Fx%2Frelation%2Fstat%3Fvmid%3D235572105',
+				src: 'https://img.shields.io/badge/dynamic/json?style=social&label=Bilibili&suffix=%20fans&logo=bilibili&query=%24.data.follower&url=https%3A%2F%2Fapi.bilibili.com%2Fx%2Frelation%2Fstat%3Fvmid%3D235572105',
 			},
 		],
 	},
@@ -37,11 +37,11 @@ const platforms: Platform[] = [
 		badges: [
 			{
 				alt: 'GitHub 星标数',
-				src: 'https://img.shields.io/github/stars/SiliconNomadLucas?style=flat-square&label=stars&labelColor=1d1d1f&color=f5f5f7&logo=github&logoColor=1d1d1f',
+				src: 'https://img.shields.io/github/stars/SiliconNomadLucas?style=social',
 			},
 			{
 				alt: 'GitHub 关注者数',
-				src: 'https://img.shields.io/github/followers/SiliconNomadLucas?style=flat-square&label=followers&labelColor=1d1d1f&color=f5f5f7&logo=github&logoColor=1d1d1f',
+				src: 'https://img.shields.io/github/followers/SiliconNomadLucas?style=social&label=followers&logo=github',
 			},
 		],
 	},
@@ -51,11 +51,11 @@ const platforms: Platform[] = [
 		badges: [
 			{
 				alt: 'Steam 好友数',
-				src: 'https://img.shields.io/badge/dynamic/json?style=flat-square&label=friends&labelColor=1d1d1f&color=f5f5f7&logo=steam&logoColor=1d1d1f&query=count&url=https%3A%2F%2Fapi.swo.moe%2Fstats%2Fsteamfriends%2F76561198809407338',
+				src: 'https://img.shields.io/badge/dynamic/json?style=social&label=Steam&suffix=%20friends&logo=steam&query=count&url=https%3A%2F%2Fapi.swo.moe%2Fstats%2Fsteamfriends%2F76561198809407338',
 			},
 			{
 				alt: 'Steam 游戏数',
-				src: 'https://img.shields.io/badge/dynamic/json?style=flat-square&label=games&labelColor=1d1d1f&color=f5f5f7&logo=steam&logoColor=1d1d1f&query=count&url=https%3A%2F%2Fapi.swo.moe%2Fstats%2Fsteamgames%2F76561198809407338',
+				src: 'https://img.shields.io/badge/dynamic/json?style=social&label=Steam&suffix=%20games&logo=steam&query=count&url=https%3A%2F%2Fapi.swo.moe%2Fstats%2Fsteamgames%2F76561198809407338',
 			},
 		],
 	},
@@ -163,8 +163,8 @@ const platforms: Platform[] = [
 	.platform-list li { display: flex; align-items: baseline; gap: 8px; padding-left: 0; }
 	.platform-name { flex: 0 0 auto; }
 	.platform-accounts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
-	.platform-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; }
-	.platform-badge { display: block; width: auto; height: 18px; }
+	.platform-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+	.platform-badge { display: block; width: auto; height: 20px; }
 	.platform-list a { color: inherit; }
 	.platform-list a { text-decoration: underline; text-decoration-color: #c5c9ce; text-underline-offset: 3px; }
 	.platform-list a:hover { color: var(--blue); }
