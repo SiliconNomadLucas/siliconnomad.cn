@@ -1,7 +1,13 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 
-const platforms = [
+type Platform = {
+	label: string;
+	accounts: Array<{ label: string; href: string }>;
+	badges?: Array<{ alt: string; src: string }>;
+};
+
+const platforms: Platform[] = [
 	{
 		label: '抖音',
 		accounts: [
@@ -13,14 +19,46 @@ const platforms = [
 		accounts: [
 			{ label: '@硅基游民Lucas', href: 'https://space.bilibili.com/235572105' },
 		],
+		badges: [
+			{
+				alt: 'Bilibili 粉丝数',
+				src: 'https://img.shields.io/badge/dynamic/json?style=flat-square&label=fans&labelColor=1d1d1f&color=f5f5f7&logo=bilibili&logoColor=1d1d1f&query=%24.data.follower&url=https%3A%2F%2Fapi.bilibili.com%2Fx%2Frelation%2Fstat%3Fvmid%3D235572105',
+			},
+		],
 	},
 	{ label: '豆瓣', accounts: [{ label: '@Lucas', href: 'https://www.douban.com/people/SiliconNomad/' }] },
 	{ label: '小红书', accounts: [{ label: '@Lucas', href: 'https://www.xiaohongshu.com/user/profile/604aea730000000001001e83' }] },
 	{ label: '微博', accounts: [{ label: '@硅基游民Lucas', href: 'https://weibo.com/u/6525271871' }] },
 	{ label: 'YouTube', accounts: [{ label: '@硅基游民 Lucas', href: 'https://www.youtube.com/@SiliconNomadLucas' }] },
 	{ label: 'X', accounts: [{ label: '@Silicon_Nomad', href: 'https://x.com/Silicon_Nomad' }] },
-	{ label: 'GitHub', accounts: [{ label: '@Lucas', href: 'https://github.com/SiliconNomadLucas' }] },
-	{ label: 'Steam', accounts: [{ label: '@Lucas', href: 'https://steamcommunity.com/id/siliconnomadlucas/' }] },
+	{
+		label: 'GitHub',
+		accounts: [{ label: '@Lucas', href: 'https://github.com/SiliconNomadLucas' }],
+		badges: [
+			{
+				alt: 'GitHub 星标数',
+				src: 'https://img.shields.io/github/stars/SiliconNomadLucas?style=flat-square&label=stars&labelColor=1d1d1f&color=f5f5f7&logo=github&logoColor=1d1d1f',
+			},
+			{
+				alt: 'GitHub 关注者数',
+				src: 'https://img.shields.io/github/followers/SiliconNomadLucas?style=flat-square&label=followers&labelColor=1d1d1f&color=f5f5f7&logo=github&logoColor=1d1d1f',
+			},
+		],
+	},
+	{
+		label: 'Steam',
+		accounts: [{ label: '@Lucas', href: 'https://steamcommunity.com/id/siliconnomadlucas/' }],
+		badges: [
+			{
+				alt: 'Steam 好友数',
+				src: 'https://img.shields.io/badge/dynamic/json?style=flat-square&label=friends&labelColor=1d1d1f&color=f5f5f7&logo=steam&logoColor=1d1d1f&query=count&url=https%3A%2F%2Fapi.swo.moe%2Fstats%2Fsteamfriends%2F76561198809407338',
+			},
+			{
+				alt: 'Steam 游戏数',
+				src: 'https://img.shields.io/badge/dynamic/json?style=flat-square&label=games&labelColor=1d1d1f&color=f5f5f7&logo=steam&logoColor=1d1d1f&query=count&url=https%3A%2F%2Fapi.swo.moe%2Fstats%2Fsteamgames%2F76561198809407338',
+			},
+		],
+	},
 ];
 ---
 
@@ -70,6 +108,21 @@ const platforms = [
 							{platform.accounts.map((account) => (
 								<a href={account.href} target="_blank" rel="noreferrer">{account.label}</a>
 							))}
+							{platform.badges && (
+								<span class="platform-badges">
+									{platform.badges.map((badge) => (
+										<img
+											class="platform-badge"
+											src={badge.src}
+											alt={badge.alt}
+											height="20"
+											loading="lazy"
+											referrerpolicy="no-referrer"
+											onerror="this.remove()"
+										/>
+									))}
+								</span>
+							)}
 						</span>
 					</li>
 				))}
@@ -109,7 +162,9 @@ const platforms = [
 	.travel-dot { background: #f97316; }
 	.platform-list li { display: flex; align-items: baseline; gap: 8px; padding-left: 0; }
 	.platform-name { flex: 0 0 auto; }
-	.platform-accounts { display: flex; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+	.platform-accounts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+	.platform-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; }
+	.platform-badge { display: block; width: auto; height: 18px; }
 	.platform-list a { color: inherit; }
 	.platform-list a { text-decoration: underline; text-decoration-color: #c5c9ce; text-underline-offset: 3px; }
 	.platform-list a:hover { color: var(--blue); }
