@@ -1,43 +1,87 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 
+const advantages = [
+	'产业研究与投研功底：产业经济学硕士，具备“卖方研究 + 买方投研”双重训练，覆盖通信、光电芯片、光伏、新能源汽车等硬科技产业链，熟悉行业研究、尽职调查、资产包定价、退出收益预测与投决报告等投研全流程。',
+	'研究产出扎实：协助完成上市公司深度研究报告 5 份，参与完成约 8 万字港股 Pre-IPO 尽职调查报告 1 份，牵头或独立完成产业与行业研究报告 4 份；参与接续基金型 S 交易十余项，完成百余家企业评估分析。',
+	'能把业务流程做成工具：在私募机构负责线上工作平台管理，结合投资业务场景开发投资项目管理系统、飞书文件归档系统，推动项目与文件管理线上化。',
+	'AI 与数据能力：熟练使用 Codex 等 Vibe Coding 工具，具备本地大模型部署、AI Skill 与 AI Agent 开发能力；熟练使用 Python、Wind、iFinD 进行数据整理与分析。',
+	'组织与协作：曾任暨南大学金融与投资俱乐部负责人，组织策划 10 余场讲座、企业游学与分享沙龙，具备活动策划、嘉宾对接与跨团队沟通经验；运营个人网站 siliconnomad.cn。',
+];
+
 const experience = [
 	{
 		company: '广东横琴汇鼎管理咨询有限公司',
 		role: '行政经理助理',
-		date: '2025.11-2026.06',
+		date: '2025.11 – 2026.06',
 		details: [
-			'作为行政经理助理，参与关联公司的工商注册、私募基金管理人备案、基金备案、制定内部规定等相关工作',
-			'负责公司线上工作平台的管理，开发投资项目管理系统、飞书文件归档系统等工具',
+			'参与关联公司工商注册、私募基金管理人备案、基金备案及内部制度制定，熟悉私募基金设立、备案与合规运营流程。',
+			'负责公司线上工作平台管理，结合投资业务场景开发投资项目管理系统、飞书文件归档系统等工具，提升项目信息与文件管理的线上化、可追溯水平。',
 		],
 	},
 	{
 		company: '深圳纽尔利企业咨询管理有限公司',
 		role: '投资经理助理',
-		date: '2024.07-2025.04',
+		date: '2023.07 – 2024.04',
 		details: [
-			'作为投资经理助理，协助完成接续基金型S交易底层资产项目行业及业务分析，资产包定价与退出收益预测、投决报告等，参与S交易十余项，完成百余家企业的评估分析工作',
-			'参与投资标的尽职调查，协助制定采访问题、整理会议纪要等',
+			'参与接续基金型 S 交易十余项，围绕底层资产开展行业及业务分析，协助完成资产包定价、退出收益预测及投决报告撰写，累计完成百余家企业评估分析。',
+			'参与投资标的尽职调查，协助设计管理层访谈提纲并整理会议纪要，为交易判断与投资决策提供依据。',
 		],
 	},
 	{
 		company: '国联民生证券股份有限公司',
 		role: '分析师助理',
-		date: '2023.07-2023.09',
+		date: '2022.07 – 2022.09',
 		details: [
-			'跟踪通信行业相关上市公司，协助撰写广和通、移远通信、美格智能等通信行业上市公司深度研究报告5份',
-			'参与上市公司业务访谈交流，协助制定采访问题、整理会议纪要等',
+			'跟踪通信行业相关上市公司，协助撰写广和通、移远通信、美格智能等公司深度研究报告 5 份。',
+			'参与上市公司业务访谈交流，协助制定采访问题并整理会议纪要，积累产业一线信息获取与整理经验。',
 		],
 	},
 	{
 		company: '深圳市峰林创业投资有限公司',
 		role: '投资经理助理',
-		date: '2022.07-2022.09',
+		date: '2021.07 – 2021.09',
 		details: [
-			'跟进某公司港股 Pre-IPO 项目，协助完成约 8 万字尽职调查报告一份',
-			'独立完成光电通信芯片行业研究与新能源汽车动力电池成本拆解工作，输出研究报告2份',
+			'跟进某公司港股 Pre-IPO 项目，协助完成约 8 万字尽职调查报告，为项目投资决策提供支撑。',
+			'独立完成光电通信芯片行业研究及新能源汽车动力电池成本拆解，输出研究报告 2 份。',
 		],
 	},
+];
+
+const projects = [
+	{
+		name: '投资项目管理系统 / 飞书文件归档系统',
+		role: '开发与平台管理',
+		date: '2025.11 – 2026.06',
+		details: [
+			'结合投资业务场景开发投资项目管理系统，实现项目信息的线上化记录与管理。',
+			'开发飞书文件归档系统，支持公司文件的统一归档与管理，推动内部流程线上化、可追溯。',
+			'使用 Codex 等 AI 编程工具完成开发与迭代，独立打通“业务需求—工具实现—日常使用”的落地闭环。',
+		],
+	},
+	{
+		name: '行业课题研究',
+		role: '课题负责人',
+		date: '2021.10 – 2022.02',
+		details: [
+			'担任课题组组长，深入分析光通信产业与光伏产业，输出 3 万字产业研究报告 2 份。',
+		],
+	},
+	{
+		name: '暨南大学金融与投资俱乐部',
+		role: '社团负责人',
+		date: '2021.10 – 2022.10',
+		details: [
+			'组织策划 10 余场校园线上线下讲座、企业游学及分享沙龙，负责活动策划、嘉宾对接与宣传推广。',
+		],
+	},
+];
+
+const skills = [
+	{ label: '研究与数据', value: 'Wind、iFinD、Python、Excel/Office' },
+	{ label: '编程与 AI', value: 'Codex（Vibe Coding）、本地大模型部署、AI Skill / Agent 开发' },
+	{ label: '协作与设计', value: '飞书、Premiere、Photoshop' },
+	{ label: '证书与语言', value: '证券从业资格证、CET-4、CET-6' },
 ];
 ---
 
@@ -46,6 +90,8 @@ const experience = [
 		<header class="resume-heading">
 			<a class="back-link" href="/about/">关于</a>
 			<h1>简历</h1>
+			<p>求职方向：一级市场投研（PE/VC、S 基金、FA、企业战投）｜券商研究与产业研究｜投研产品与 AI 应用</p>
+			<p>意向城市：深圳 / 广州　·　到岗时间：随时</p>
 		</header>
 
 		<section class="resume-section">
@@ -54,21 +100,14 @@ const experience = [
 				<p>李镇南</p>
 				<p>邮箱：<a href="mailto:SiliconNomadLucas@gmail.com">SiliconNomadLucas@gmail.com</a></p>
 				<p>微信：SiliconNomad</p>
-				<p>个人网站：<a href="https://www.siliconnomad.cn">www.siliconnomad.cn</a></p>
-				<p>现居地：广东揭阳</p>
+				<p>个人网站：<a href="https://siliconnomad.cn">siliconnomad.cn</a></p>
+				<p>现居地：广东深圳</p>
 			</div>
 		</section>
 
 		<section class="resume-section">
-			<h2>教育经历</h2>
-			<div class="entry">
-				<div class="entry-heading"><h3>硕士研究生 · 暨南大学 · 产业经济学</h3><time>2021.09 – 2025.12</time></div>
-				<p>主修课程：</p>
-				<p class="muted">产业组织理论、区域经济学、计量经济学、产业政策分析</p>
-			</div>
-			<div class="entry">
-				<div class="entry-heading"><h3>本科 · 暨南大学 · 工商管理</h3><time>2017.09 – 2021.06</time></div>
-			</div>
+			<h2>个人优势</h2>
+			<ul class="advantage-list">{advantages.map((item) => <li>{item}</li>)}</ul>
 		</section>
 
 		<section class="resume-section">
@@ -84,29 +123,31 @@ const experience = [
 
 		<section class="resume-section">
 			<h2>项目经历</h2>
-			<article class="entry">
-				<div class="entry-heading"><h3>暨南大学金融与投资俱乐部</h3><time>2021.10 – 2022.10</time></div>
-				<p>职责：社团负责人</p>
-				<p>职责：组织参与10余次校园线上线下讲座、企业游学、分享沙龙等活动，负责组织策划、嘉宾对接、活动宣传等工作</p>
-			</article>
-			<article class="entry">
-				<div class="entry-heading"><h3>行业课题研究</h3><time>2021.10 – 2022.02</time></div>
-				<p>职责：课题负责人</p>
-				<p>作为课题组组长，深入分析光通信产业与光伏产业，输出3万字产业研究报告共两份</p>
-			</article>
+			{projects.map((item) => (
+				<article class="entry">
+					<div class="entry-heading"><h3>{item.name}</h3><time>{item.date}</time></div>
+					<p class="role">{item.role}</p>
+					<ul>{item.details.map((detail) => <li>{detail}</li>)}</ul>
+				</article>
+			))}
+		</section>
+
+		<section class="resume-section">
+			<h2>教育经历</h2>
+			<div class="entry">
+				<div class="entry-heading"><h3>硕士研究生 · 暨南大学 · 产业经济学</h3><time>2021.09 – 2025.12</time></div>
+				<p>主修课程：</p>
+				<p class="muted">产业组织理论、区域经济学、计量经济学、产业政策分析</p>
+			</div>
+			<div class="entry">
+				<div class="entry-heading"><h3>本科 · 暨南大学 · 工商管理</h3><time>2017.09 – 2021.06</time></div>
+			</div>
 		</section>
 
 		<section class="resume-section last-section">
-			<h2>技能与证书</h2>
-			<p>熟练应用软件：Codex；DSH；Office；Wind；Ifind；Python；Premiere；Photoshop</p>
-			<p>技能证书: 证券从业资格证；CET4；CET6；</p>
-		</section>
-
-		<section class="resume-section last-section">
-			<h2>个人优势</h2>
+			<h2>技能证书</h2>
 			<ul class="advantage-list">
-				<li>熟练掌握Codex等Vibe coding工具与本地大模型部署，擅长AI Skill的开发，具备结合业务流程开发AI Agent的能力</li>
-				<li>具备扎实产业经济知识与行业研究经验，擅长数据分析、报告撰写及投研全流程协助，具备良好的沟通协调与团队协作能力，执行力强</li>
+				{skills.map((item) => <li><strong>{item.label}：</strong>{item.value}</li>)}
 			</ul>
 		</section>
 	</main>
@@ -118,7 +159,7 @@ const experience = [
 	.back-link { display: inline-block; margin-bottom: 20px; color: var(--slate); font-size: 13px; }
 	.back-link:hover { color: var(--blue); }
 	h1 { margin: 0; font-size: 42px; font-weight: 600; }
-	.resume-heading p { margin: 12px 0 0; color: var(--slate); font-size: 14px; }
+	.resume-heading p { margin: 12px 0 0; color: var(--slate); font-size: 14px; line-height: 1.7; }
 	.resume-section { padding: 30px 0 10px; border-bottom: 1px solid var(--line); }
 	.resume-section h2 { margin: 0 0 19px; font-size: 20px; font-weight: 600; }
 	.basic-info { display: grid; gap: 7px; }
@@ -134,9 +175,9 @@ const experience = [
 	.entry .role { color: var(--slate); }
 	.entry ul { margin: 8px 0 0; padding-left: 18px; color: #45494d; font-size: 13px; line-height: 1.75; }
 	.entry p + p { margin-top: 7px; }
-	.last-section > p { margin: 7px 0 0; color: #45494d; font-family: inherit; font-size: 13px; font-weight: 400; line-height: 1.75; letter-spacing: normal; }
 	.advantage-list { margin: 0; padding-left: 18px; color: #45494d; font-size: 13px; line-height: 1.75; }
 	.advantage-list li + li { margin-top: 7px; }
+	.advantage-list strong { font-weight: 600; color: #2f3337; }
 	.last-section { border-bottom: 0; }
 	@media (max-width: 700px) {
 		.resume-page { padding-top: 105px; }
